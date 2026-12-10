@@ -5,10 +5,13 @@
 #include <stdlib.h>
 #include <time.h>
 #include <string.h>
+#include "modo_texto.h"
+
 #define NOVO 'N'
 #define CARREGAR 'C'
 #define RANKING 'R'
 #define SALVAR 'S'
+
 #define INSTRUCOES 'A'
 #define SAIR 'X'
 
@@ -87,6 +90,7 @@ void PrencheFrascos(int **m, int numFrascos)
 void MostraFrascos(int **m, int numFrascos)
 {
     int i, j;
+    printf("         ");
     for (i = 0; i < numFrascos; i++)
     {
         printf("F%d ", i + 1);
@@ -94,9 +98,17 @@ void MostraFrascos(int **m, int numFrascos)
     printf("\n");
     for (j = 3; j >= 0; j--)
     {
+        if (j == 3)
+        {
+            printf("Topo --> ");
+        }
+        else
+        {
+            printf("         ");
+        }
         for (i = 0; i < numFrascos; i++)
         {
-            printf(" %d ", m[i][j]);
+            printf("%s %d " COR_RESET, corPaleta(m[i][j]), m[i][j]);
         }
         printf("\n");
     }
@@ -233,7 +245,7 @@ int Jogar(jogo *p)
 
     do
     {
-        printf("Digite a movimentação dos frascos(Digite 0 para voltar ao menu)\n");
+        printf("Digite a movimentação dos frascos (Digite 0 para voltar ao menu)\n");
         printf("Digite os frascos de origem e o destino: ");
         if (scanf("%d", &origem) != 1)
         {
@@ -344,6 +356,7 @@ int main()
     char linha[60];
     char letra;
     srand(time(NULL));
+    iniciarModoTexto();
     jogo partida;
     partida.movimentos = 0;
     Ranking lista[10];
@@ -538,5 +551,6 @@ int main()
         }
     } while (opcao != 'X');
 
+    finalizarModoTexto();
     return 0;
 }
